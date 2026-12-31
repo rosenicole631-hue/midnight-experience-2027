@@ -79,7 +79,6 @@ function createFirework(x, y) {
             vy: Math.sin(angle) * speed,
             color: Math.random() * 60 + 20,
             alpha: 1,
-color: [0, 120, 240, 45][Math.floor(Math.random() * 4)],
 size: Math.random() * 3 + 1
          
         });
@@ -106,7 +105,7 @@ function animateFireworks() {
 
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
 
-       ctx.fillStyle = `hsla(${p.color}, 100%, 60%, ${p.alpha})`;
+      ctx.fillStyle = `rgba(255, 215, 100, ${p.alpha})`;
 
         ctx.shadowBlur = 15;
         ctx.shadowColor = "#d4af37";
