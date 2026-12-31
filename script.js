@@ -79,6 +79,7 @@ function createFirework(x, y) {
             vy: Math.sin(angle) * speed,
             color: Math.random() * 60 + 20,
             alpha: 1,
+color: [0, 120, 240, 45][Math.floor(Math.random() * 4)],
 size: Math.random() * 3 + 1
          
         });
