@@ -1,0 +1,320 @@
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* MAIN BACKGROUND */
+body {
+    background: #050505;
+    color: #ffffff;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* GOLDEN ATMOSPHERE */
+.stars {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(circle at 20% 30%, #3b2a08 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, #241a06 0%, transparent 30%),
+        #050505;
+
+    z-index: -1;
+}
+
+/* MAIN SCREEN */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+/* SUBTITLE */
+.subtitle {
+    color: #c9a44c;
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+/* MAIN TITLE */
+h1 {
+    font-size: clamp(40px, 7vw, 85px);
+    font-weight: normal;
+    letter-spacing: 5px;
+    line-height: 1.2;
+}
+
+h1 span {
+    color: #d4af37;
+    text-shadow: 0 0 25px #8b6914;
+}
+
+/* YEAR TEXT */
+.year {
+    color: #d4af37;
+    letter-spacing: 8px;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+/* COUNTDOWN */
+#countdown {
+    display: flex;
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.time-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.time-box span {
+    font-size: 35px;
+    color: #f1d27a;
+    text-shadow: 0 0 15px #b8860b;
+}
+
+.time-box small {
+    color: #888;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+/* CELEBRATION BUTTON */
+button {
+    margin-top: 50px;
+    padding: 18px 40px;
+    background: transparent;
+    color: #d4af37;
+    border: 1px solid #d4af37;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #d4af37;
+    color: #050505;
+    box-shadow: 0 0 30px #d4af37;
+    transform: scale(1.05);
+}
+
+/* NEW YEAR CELEBRATION */
+
+#celebrationScreen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #050505;
+    z-index: 10;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+}
+
+.celebrationSubtitle {
+    color: #d4af37;
+    letter-spacing: 6px;
+    font-size: 12px;
+    margin-bottom: 35px;
+}
+
+#celebrationScreen h2 {
+    font-size: clamp(35px, 8vw, 90px);
+    font-weight: normal;
+    letter-spacing: 4px;
+    color: #ffffff;
+}
+
+#celebrationScreen h2 span {
+    display: block;
+    color: #d4af37;
+    font-size: 1.5em;
+    text-shadow: 0 0 40px #d4af37;
+}
+
+.celebrationMessage {
+    max-width: 500px;
+    color: #999;
+    line-height: 1.8;
+    margin-top: 30px;
+}
+
+/* FIREWORKS CANVAS */
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 11;
+}
+
+/* FLOATING GOLDEN PARTICLES */
+
+.stars::before,
+.stars::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #d4af37;
+    border-radius: 50%;
+
+    box-shadow:
+        100px 200px #d4af37,
+        250px 400px #f1d27a,
+        400px 100px #d4af37,
+        550px 300px #f1d27a,
+        700px 500px #d4af37,
+        900px 150px #f1d27a,
+        1100px 350px #d4af37,
+        1300px 200px #f1d27a;
+
+    animation: floatGold 8s linear infinite;
+}
+
+.stars::after {
+    animation-delay: -4s;
+    opacity: 0.5;
+}
+
+@keyframes floatGold {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-100px);
+    }
+}
+
+/* CINEMATIC ENTRANCE */
+
+.hero > * {
+    opacity: 0;
+    animation: cinematicReveal 1.5s ease forwards;
+}
+
+.hero .subtitle {
+    animation-delay: 0.3s;
+}
+
+.hero h1 {
+    animation-delay: 0.8s;
+}
+
+.hero .year {
+    animation-delay: 1.3s;
+}
+
+#countdown {
+    animation-delay: 1.8s;
+}
+
+#celebrateBtn {
+    animation-delay: 2.3s;
+}
+
+@keyframes cinematicReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+
+}
+
+/* GOLDEN FLASH */
+
+#goldenFlash {
+    position: fixed;
+    inset: 0;
+    background: #f1d27a;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 20;
+}
+
+#goldenFlash.active {
+    animation: goldenBurst 1.2s ease-out forwards;
+}
+
+@keyframes goldenBurst {
+    0% {
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* GOLDEN YEAR GLOW */
+
+#celebrationScreen h2 span {
+    animation: yearGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes yearGlow {
+
+    from {
+        text-shadow:
+            0 0 10px #d4af37,
+            0 0 20px #8b6914;
+    }
+
+    to {
+        text-shadow:
+            0 0 30px #ffd700,
+            0 0 60px #d4af37,
+            0 0 100px #8b6914;
+    }
+
+}
+
+/* CELEBRATION TRANSITION */
+
+#celebrationScreen {
+    opacity: 0;
+    transition: opacity 1.5s ease;
+}
+
+#celebrationScreen.show {
+    opacity: 1;
+}
+
+
+
+
+
+
+
